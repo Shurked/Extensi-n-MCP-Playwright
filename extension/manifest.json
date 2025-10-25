@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Navegador por Voz MCP",
+  "version": "1.0.0",
+  "description": "Controla tu navegador solo con voz usando MCP",
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+
+  "host_permissions": [
+    "<all_urls>",
+    "http://localhost:*/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Navegador por Voz"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": false
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración - Navegador por Voz</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .step {
+      background: #f5f5f5;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border-left: 4px solid #667eea;
+    }
+
+    .step h3 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .step p {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .status {
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .status.pending {
+      background: #fff3cd;
+      color: #856404;
+      border-left: 4px solid #ffc107;
+    }
+
+    .status.success {
+      background: #d4edda;
+      color: #155724;
+      border-left: 4px solid #28a745;
+    }
+
+    .status.error {
+      background: #f8d7da;
+      color: #721c24;
+      border-left: 4px solid #dc3545;
+    }
+
+    .btn {
+      padding: 15px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-success {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .icon {
+      font-size: 24px;
+      margin-right: 10px;
+    }
+
+    #micStatus, #serverStatus, #testResult {
+      display: none;
+    }
+
+    .code-box {
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      margin: 10px 0;
+      word-break: break-all;
+      border: 1px solid #ddd;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      transition: border 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Navegador por Voz - Configuración</h1>
+    <p class="subtitle">Configura los permisos y la conexión al servidor MCP</p>
+
+    <!-- PASO 1: Micrófono -->
+    <div class="step">
+      <h3><span class="icon">🎤</span>Paso 1: Permiso de Micrófono</h3>
+      <p>Para usar comandos de voz, necesitamos acceso al micrófono.</p>
+
+      <div id="micStatus" class="status pending">
+        Esperando permiso...
+      </div>
+
+      <button id="btnRequestMic" class="btn btn-primary">
+        <span class="icon">🎤</span> Solicitar Permiso de Micrófono
+      </button>
+    </div>
+
+    <!-- PASO 2: Token del Servidor -->
+    <div class="step">
+      <h3><span class="icon">🔑</span>Paso 2: Token del Servidor</h3>
+      <p>Pega el TOKEN que aparece en la terminal del servidor:</p>
+
+      <input type="password" id="tokenInput" placeholder="Pega el token aquí" />
+
+      <button id="btnSaveToken" class="btn btn-primary">
+        <span class="icon">💾</span> Guardar Token
+      </button>
+
+      <div id="serverStatus" class="status pending">
+        Verificando conexión...
+      </div>
+    </div>
+
+    <!-- PASO 3: Prueba de Voz -->
+    <div class="step">
+      <h3><span class="icon">🧪</span>Paso 3: Prueba de Voz</h3>
+      <p>Prueba el reconocimiento de voz:</p>
+
+      <button id="btnTestVoice" class="btn btn-primary" disabled>
+        <span class="icon">🎙️</span> Probar Reconocimiento de Voz
+      </button>
+
+      <div id="testResult" class="status pending">
+        Escuchando...
+      </div>
+    </div>
+
+    <!-- Instrucciones Finales -->
+    <div id="finalInstructions" style="display:none;">
+      <div class="status success">
+        ¡Todo configurado correctamente!
+      </div>
+      <p style="color: #666; margin-top: 20px;">
+        Ahora puedes cerrar esta pestaña y usar la extensión desde el popup.<br><br>
+        <strong>Recordatorio:</strong> Abre el popup desde una página web normal (no desde chrome://).
+      </p>
+      <button id="btnClose" class="btn btn-success" style="margin-top: 20px;">
+        Cerrar esta Pestaña
+      </button>
+    </div>
+  </div>
+
+  <script src="setup.js"></script>
+</body>
+</html>

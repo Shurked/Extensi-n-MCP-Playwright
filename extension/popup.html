@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navegador por Voz MCP</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Navegador por Voz</h1>
+
+    <div id="status" class="status">
+      <span id="serverStatus">Conectando...</span>
+    </div>
+
+    <div id="setup" class="section" style="display:none;">
+      <h3>Configuración Inicial</h3>
+      <p>Para usar la extensión necesitas configurar los permisos.</p>
+
+      <button id="btnOpenSetup" class="btn btn-primary">
+        Abrir Página de Configuración
+      </button>
+
+      <div style="margin-top: 15px; padding: 10px; background: #f0f0f0; border-radius: 4px; font-size: 12px;">
+        <strong>O configura manualmente aquí:</strong>
+        <input type="password" id="tokenInput" placeholder="Pega el token del servidor" style="margin-top: 10px;">
+        <button id="btnGuardarToken" class="btn btn-primary" style="margin-top: 5px;">Guardar Token</button>
+        <p id="tokenError" class="error"></p>
+      </div>
+    </div>
+
+    <div id="controls" class="section" style="display:none;">
+      <div class="voice-control">
+        <button id="btnEscuchar" class="btn btn-primary btn-large">
+          Presiona para hablar
+        </button>
+        <button id="btnDetener" class="btn btn-secondary" style="display:none;">
+          Detener
+        </button>
+      </div>
+
+      <div id="transcript" class="transcript" style="display:none;">
+        <p id="interimText" class="interim"></p>
+        <p id="finalText" class="final"></p>
+      </div>
+
+      <div id="processing" class="processing" style="display:none;">
+        <span id="processingText">Procesando...</span>
+      </div>
+
+      <div id="result" class="result" style="display:none;">
+        <div id="resultContent"></div>
+      </div>
+
+      <div class="examples">
+        <h4>Ejemplos de comandos:</h4>
+        <ul>
+          <li>"Navega a Amazon"</li>
+          <li>"Haz click en el botón comprar"</li>
+          <li>"Extrae todos los precios"</li>
+          <li>"Muéstrame el título de la página"</li>
+        </ul>
+      </div>
+
+      <div class="warning-box">
+        <small>
+          <strong>Si el micrófono no funciona:</strong><br>
+          <button id="btnOpenSetupFromControls" class="btn btn-primary" style="margin-top: 5px; padding: 8px; font-size: 12px;">
+            Abrir Configuración de Permisos
+          </button>
+        </small>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
