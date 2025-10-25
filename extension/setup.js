@@ -31,9 +31,9 @@ btnRequestMic.addEventListener('click', async () => {
 
     // Éxito
     micStatus.className = 'status success';
-    micStatus.innerHTML = '✅ Permiso de micrófono concedido correctamente';
+    micStatus.innerHTML = 'Permiso de micrófono concedido correctamente';
     btnRequestMic.disabled = true;
-    btnRequestMic.textContent = '✅ Micrófono Permitido';
+    btnRequestMic.textContent = 'Micrófono Permitido';
     micPermissionGranted = true;
 
     // Habilitar siguiente paso
@@ -46,15 +46,15 @@ btnRequestMic.addEventListener('click', async () => {
       micStatus.innerHTML = `
         ❌ Permiso denegado<br><br>
         <strong>Solución:</strong><br>
-        1. Haz clic en el candado 🔒 en la barra de direcciones<br>
+        1. Haz clic en el candado en la barra de direcciones<br>
         2. Cambia "Micrófono" a "Permitir"<br>
         3. Recarga esta página (F5)<br>
         4. Intenta de nuevo
       `;
     } else if (error.name === 'NotFoundError') {
-      micStatus.innerHTML = '❌ No se encontró un micrófono. Conecta un micrófono e intenta de nuevo.';
+      micStatus.innerHTML = 'No se encontró un micrófono. Conecta un micrófono e intenta de nuevo.';
     } else {
-      micStatus.innerHTML = `❌ Error: ${error.message}`;
+      micStatus.innerHTML = `Error: ${error.message}`;
     }
   }
 });
@@ -66,13 +66,13 @@ btnSaveToken.addEventListener('click', async () => {
   if (!token) {
     serverStatus.style.display = 'block';
     serverStatus.className = 'status error';
-    serverStatus.innerHTML = '❌ Por favor, pega el token del servidor';
+    serverStatus.innerHTML = 'Por favor, pega el token del servidor';
     return;
   }
 
   serverStatus.style.display = 'block';
   serverStatus.className = 'status pending';
-  serverStatus.innerHTML = '⏳ Guardando token y verificando conexión...';
+  serverStatus.innerHTML = 'Guardando token y verificando conexión...';
 
   // Guardar token
   chrome.storage.sync.set({ mcp_token: token }, async () => {
@@ -83,9 +83,9 @@ btnSaveToken.addEventListener('click', async () => {
 
       if (data.status === 'ok') {
         serverStatus.className = 'status success';
-        serverStatus.innerHTML = `✅ Token guardado y servidor conectado: ${data.servidor}`;
+        serverStatus.innerHTML = `Token guardado y servidor conectado: ${data.servidor}`;
         btnSaveToken.disabled = true;
-        btnSaveToken.textContent = '✅ Token Guardado';
+        btnSaveToken.textContent = 'Token Guardado';
         tokenSaved = true;
         checkProgress();
       } else {
@@ -94,7 +94,7 @@ btnSaveToken.addEventListener('click', async () => {
     } catch (error) {
       serverStatus.className = 'status error';
       serverStatus.innerHTML = `
-        ❌ Token guardado pero servidor no disponible<br><br>
+        Token guardado pero servidor no disponible<br><br>
         <strong>Verifica que el servidor esté corriendo:</strong><br>
         1. Abre una terminal en la carpeta "servidor/"<br>
         2. Ejecuta: <code>npm start</code><br>
@@ -109,13 +109,13 @@ btnTestVoice.addEventListener('click', () => {
   if (!SpeechRecognition) {
     testResult.style.display = 'block';
     testResult.className = 'status error';
-    testResult.innerHTML = '❌ Tu navegador no soporta reconocimiento de voz. Usa Chrome o Edge.';
+    testResult.innerHTML = 'Tu navegador no soporta reconocimiento de voz. Usa Chrome o Edge.';
     return;
   }
 
   testResult.style.display = 'block';
   testResult.className = 'status pending';
-  testResult.innerHTML = '⏳ Escuchando... Di algo (por ejemplo: "Hola mundo")';
+  testResult.innerHTML = 'Escuchando... Di algo (por ejemplo: "Hola mundo")';
 
   recognition = new SpeechRecognition();
   recognition.continuous = false;
@@ -126,7 +126,7 @@ btnTestVoice.addEventListener('click', () => {
     const transcript = event.results[0][0].transcript;
     testResult.className = 'status success';
     testResult.innerHTML = `
-      ✅ <strong>Reconocimiento exitoso!</strong><br><br>
+      <strong>Reconocimiento exitoso!</strong><br><br>
       Escuché: "<strong>${transcript}</strong>"
     `;
 
@@ -143,18 +143,18 @@ btnTestVoice.addEventListener('click', () => {
     switch(event.error) {
       case 'not-allowed':
         testResult.innerHTML = `
-          ❌ Permiso de micrófono bloqueado<br><br>
+          Permiso de micrófono bloqueado<br><br>
           Recarga la página y completa el Paso 1 de nuevo.
         `;
         break;
       case 'no-speech':
-        testResult.innerHTML = '❌ No se detectó voz. Habla más cerca del micrófono e intenta de nuevo.';
+        testResult.innerHTML = 'No se detectó voz. Habla más cerca del micrófono e intenta de nuevo.';
         break;
       case 'audio-capture':
-        testResult.innerHTML = '❌ No se puede acceder al micrófono. Cierra otras aplicaciones que lo estén usando.';
+        testResult.innerHTML = 'No se puede acceder al micrófono. Cierra otras aplicaciones que lo estén usando.';
         break;
       default:
-        testResult.innerHTML = `❌ Error: ${event.error}`;
+        testResult.innerHTML = `Error: ${event.error}`;
     }
   };
 

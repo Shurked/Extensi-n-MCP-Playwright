@@ -1,9 +1,6 @@
 # Carpeta de Claude
 .claude/
 
-# Documentación de desarrollo
-FUNCIONALIDADES_FALTANTES.md
-
 # Node modules
 node_modules/
 
