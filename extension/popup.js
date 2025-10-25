@@ -274,7 +274,21 @@ function procesarComando(comando) {
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
     const tab = tabs[0];
 
-    // Analizar comando en lenguaje natural
+    // ENVIAR COMANDO RAW al servidor para que Gemini lo interprete
+    if (WS && WS.readyState === WebSocket.OPEN) {
+      WS.send(JSON.stringify({
+        token: SERVER_TOKEN,
+        comando: comando, // Enviar texto RAW
+        contexto: {
+          url: tab.url,
+          title: tab.title,
+          tabId: tab.id
+        }
+      }));
+      return;
+    }
+
+    // FALLBACK: Parsing básico solo si el servidor no está disponible
     let mcp_comando = null;
     let parametros = {};
 

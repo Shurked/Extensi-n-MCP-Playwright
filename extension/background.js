@@ -14,4 +14,4 @@ setInterval(() => {
       });
     }
   });
-}, 30000); // Cada 30 segundos
+}, 30000); // 30seg

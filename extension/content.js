@@ -1,6 +1,4 @@
-// Este script se ejecuta en el contexto de la página
-// Permite obtener información del DOM
-
+// Para obtener información del DOM del pa página actual
 console.log('Content script cargado');
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
