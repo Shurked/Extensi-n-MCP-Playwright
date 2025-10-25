@@ -53,7 +53,7 @@ async function cambiarAPestanaCorrecta(contexto) {
 
   try {
     const targetURL = contexto.url;
-    console.log(`🔍 Buscando pestaña con URL: ${targetURL}`);
+    console.log(`Buscando pestaña con URL: ${targetURL}`);
 
     const contexts = browser.contexts();
     if (contexts.length === 0) return true;
@@ -67,7 +67,7 @@ async function cambiarAPestanaCorrecta(contexto) {
         const pageURL = p.url();
         if (pageURL === targetURL || pageURL.startsWith(targetURL.split('?')[0])) {
           page = p;
-          console.log('✅ Cambiado a la pestaña correcta');
+          console.log('Cambiado a la pestaña correcta');
           console.log(`   URL: ${pageURL}`);
 
           // Actualizar la referencia en el PlaywrightExecutor
@@ -86,7 +86,7 @@ async function cambiarAPestanaCorrecta(contexto) {
     }
 
     // Si no se encontró, usar la primera pestaña disponible
-    console.log('⚠️  No se encontró pestaña exacta, usando la primera disponible');
+    console.log('No se encontró pestaña exacta, usando la primera disponible');
     if (pages.length > 0) {
       page = pages[0];
       if (playwrightExecutor) {
@@ -97,7 +97,7 @@ async function cambiarAPestanaCorrecta(contexto) {
 
     return true;
   } catch (error) {
-    console.error('❌ Error al cambiar de pestaña:', error.message);
+    console.error('Error al cambiar de pestaña:', error.message);
     return true; // Continuar con la página actual
   }
 }
@@ -107,7 +107,7 @@ async function verificarYReconectarPagina() {
   try {
     // Verificar si la página está cerrada
     if (page && page.isClosed()) {
-      console.log('⚠️  La página actual fue cerrada. Intentando reconectar...');
+      console.log('La página actual fue cerrada. Intentando reconectar...');
 
       if (usingCDP && browser) {
         // Si estamos usando CDP, intentar obtener una página existente
@@ -119,7 +119,7 @@ async function verificarYReconectarPagina() {
 
           if (pages.length > 0) {
             page = pages[0];
-            console.log('✅ Reconectado a una pestaña existente');
+            console.log('Reconectado a una pestaña existente');
             console.log(`   URL: ${page.url()}`);
 
             // Actualizar la referencia en el PlaywrightExecutor
@@ -131,7 +131,7 @@ async function verificarYReconectarPagina() {
           } else {
             // No hay páginas, crear una nueva
             page = await context.newPage();
-            console.log('✅ Nueva pestaña creada');
+            console.log('Nueva pestaña creada');
 
             // Actualizar la referencia en el PlaywrightExecutor
             if (playwrightExecutor) {
@@ -146,7 +146,7 @@ async function verificarYReconectarPagina() {
       // Si no es CDP o no hay contextos, crear nueva página
       if (context) {
         page = await context.newPage();
-        console.log('✅ Nueva página creada');
+        console.log('Nueva página creada');
 
         // Actualizar la referencia en el PlaywrightExecutor
         if (playwrightExecutor) {
@@ -159,7 +159,7 @@ async function verificarYReconectarPagina() {
 
     return true;
   } catch (error) {
-    console.error('❌ Error al reconectar página:', error.message);
+    console.error('Error al reconectar página:', error.message);
     return false;
   }
 }
@@ -168,7 +168,7 @@ async function verificarYReconectarPagina() {
 async function inicializarPlaywright() {
   try {
     console.log('Inicializando Playwright...');
-    console.log('🔍 Intentando conectar al Chrome del usuario vía CDP...\n');
+    console.log('Intentando conectar al Chrome del usuario vía CDP...\n');
 
     // OPCIÓN 1: Intentar conectar a Chrome con debugging habilitado
     const CDP_PORT = process.env.CDP_PORT || 9222;
@@ -187,29 +187,29 @@ async function inicializarPlaywright() {
 
         if (pages.length > 0) {
           page = pages[0];
-          console.log('✅ Conectado al Chrome del usuario exitosamente!');
+          console.log('Conectado al Chrome del usuario exitosamente!');
           console.log(`   Pestaña actual: ${await page.title()}`);
           console.log(`   URL: ${page.url()}\n`);
         } else {
           // Si no hay páginas, crear una nueva
           page = await context.newPage();
-          console.log('✅ Conectado al Chrome del usuario - Nueva pestaña creada\n');
+          console.log('Conectado al Chrome del usuario - Nueva pestaña creada\n');
         }
       } else {
         // Si no hay contextos, crear uno
         context = await browser.newContext();
         page = await context.newPage();
-        console.log('✅ Conectado al Chrome del usuario - Nuevo contexto creado\n');
+        console.log('Conectado al Chrome del usuario - Nuevo contexto creado\n');
       }
 
       usingCDP = true; // Marcamos que estamos usando CDP
 
     } catch (cdpError) {
       // Si falla la conexión CDP, avisar al usuario y usar modo separado
-      console.error('⚠️  No se pudo conectar al Chrome del usuario vía CDP');
+      console.error('No se pudo conectar al Chrome del usuario vía CDP');
       console.error(`   Error: ${cdpError.message}\n`);
 
-      console.log('📝 Para conectar al Chrome del usuario:');
+      console.log('Para conectar al Chrome del usuario:');
       console.log('   1. Cierra TODAS las ventanas de Chrome');
       console.log('   2. Abre Chrome con debugging:');
       console.log('      Windows:');
@@ -218,7 +218,7 @@ async function inicializarPlaywright() {
       console.log('        /Applications/Google\\ Chrome.app/Contents/MacOS/Google\\ Chrome --remote-debugging-port=9222');
       console.log('   3. Reinicia este servidor\n');
 
-      console.log('🔄 Usando modo SEPARADO (Chromium independiente)...\n');
+      console.log('Usando modo SEPARADO (Chromium independiente)...\n');
 
       // OPCIÓN 2: Abrir Chromium separado (modo actual)
       browser = await chromium.launch({

@@ -4,7 +4,7 @@ const { GoogleGenerativeAI } = require('@google/generative-ai');
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
 async function listAvailableModels() {
-  console.log('🔍 Listando modelos disponibles en tu API key...\n');
+  console.log('Listando modelos disponibles en tu API key...\n');
 
   try {
     const response = await fetch(
@@ -20,15 +20,13 @@ async function listAvailableModels() {
         console.log(`  ${supportsGenerate ? '✅' : '❌'} ${model.name}`);
       });
 
-      // Buscar modelos preferidos en orden (más eficientes primero)
       const preferredModels = [
-        'gemini-2.0-flash',           // Más rápido y eficiente
-        'gemini-flash-latest',        // Alias al más reciente
+        'gemini-2.0-flash',
+        'gemini-flash-latest',
         'gemini-2.5-flash',
         'gemini-2.0-flash-lite',
       ];
 
-      // Intentar con modelos preferidos primero
       for (const preferred of preferredModels) {
         const found = data.models.find(m =>
           m.name === `models/${preferred}` &&
@@ -40,7 +38,6 @@ async function listAvailableModels() {
         }
       }
 
-      // Si no, usar el primero que soporte generateContent
       const available = data.models.find(m =>
         m.supportedGenerationMethods?.includes('generateContent')
       );
@@ -55,16 +52,16 @@ async function listAvailableModels() {
 }
 
 async function testModels() {
-  console.log('\n🧪 Probando modelo encontrado...\n');
+  console.log('\nProbando modelo encontrado...\n');
 
   const modelName = await listAvailableModels();
 
   if (!modelName) {
-    console.error('❌ No se encontró ningún modelo compatible');
+    console.error('No se encontró ningún modelo compatible');
     return null;
   }
 
-  console.log(`\n📝 Usando modelo: ${modelName}\n`);
+  console.log(`\nUsando modelo: ${modelName}\n`);
 
   try {
     const model = genAI.getGenerativeModel({ model: modelName });
@@ -74,12 +71,12 @@ async function testModels() {
     const response = result.response;
     const text = response.text();
 
-    console.log(`✅ ${modelName} - FUNCIONA`);
+    console.log(`${modelName} - FUNCIONA`);
     console.log(`   Respuesta: ${text.trim()}\n`);
 
     return modelName;
   } catch (error) {
-    console.log(`❌ ${modelName} - ERROR`);
+    console.log(`${modelName} - ERROR`);
     console.log(`   Error: ${error.message}\n`);
     return null;
   }

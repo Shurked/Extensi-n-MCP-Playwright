@@ -5,14 +5,14 @@ class GeminiService {
     this.client = new GoogleGenerativeAI(apiKey);
     this.model = model;
     this.cache = new Map();
-    console.log(`✅ Gemini Service inicializado con modelo: ${model}`);
+    console.log(`Gemini Service inicializado con modelo: ${model}`);
   }
 
   async processCommand(comando, contexto = {}) {
     // Verificar caché
     const cacheKey = `${comando}_${contexto.url || ''}`;
     if (this.cache.has(cacheKey)) {
-      console.log('✅ Usando respuesta en caché');
+      console.log('Usando respuesta en caché');
       return this.cache.get(cacheKey);
     }
 
@@ -24,7 +24,7 @@ class GeminiService {
       const response = result.response;
       const text = response.text();
 
-      console.log('📝 Respuesta de Gemini:');
+      console.log('Respuesta de Gemini:');
       console.log(text);
 
       // Limpiar y parsear JSON
@@ -46,7 +46,7 @@ class GeminiService {
 
       return parsed;
     } catch (error) {
-      console.error('❌ Error en Gemini:', error.message);
+      console.error('Error en Gemini:', error.message);
       throw error;
     }
   }
@@ -211,10 +211,10 @@ Selector CSS:`;
       const response = result.response;
       const selector = response.text().trim().replace(/```/g, '');
 
-      console.log(`🎯 Selector encontrado por Gemini: ${selector}`);
+      console.log(`Selector encontrado por Gemini: ${selector}`);
       return selector;
     } catch (error) {
-      console.error('❌ Error encontrando selector:', error.message);
+      console.error('Error encontrando selector:', error.message);
       return null;
     }
   }

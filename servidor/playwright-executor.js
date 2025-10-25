@@ -8,7 +8,7 @@ class PlaywrightExecutor {
     const { type, params } = action;
 
     try {
-      console.log(`\n🎬 Ejecutando acción: ${type}`);
+      console.log(`\nEjecutando acción: ${type}`);
       console.log(`   Parámetros:`, params);
 
       let result;
@@ -66,7 +66,7 @@ class PlaywrightExecutor {
           throw new Error(`Acción desconocida: ${type}`);
       }
 
-      console.log(`✅ Acción completada:`, result.message || result);
+      console.log(`Acción completada:`, result.message || result);
       return result;
 
     } catch (error) {
@@ -80,7 +80,7 @@ class PlaywrightExecutor {
   }
 
   async navigate(url) {
-    console.log(`   🌐 Navegando a: ${url}`);
+    console.log(`   Navegando a: ${url}`);
     await this.page.goto(url, {
       waitUntil: 'networkidle',
       timeout: 30000
@@ -89,7 +89,7 @@ class PlaywrightExecutor {
   }
 
   async click(descripcion) {
-    console.log(`   👆 Buscando elemento para click: "${descripcion}"`);
+    console.log(`   Buscando elemento para click: "${descripcion}"`);
     const selector = await this.findElement(descripcion);
 
     // Esperar a que sea clickeable
@@ -105,7 +105,7 @@ class PlaywrightExecutor {
   }
 
   async fill(descripcion, text) {
-    console.log(`   ✍️ Rellenando "${descripcion}" con: "${text}"`);
+    console.log(`   Rellenando "${descripcion}" con: "${text}"`);
     const selector = await this.findElement(descripcion);
 
     await this.page.waitForSelector(selector, { state: 'visible', timeout: 10000 });
@@ -115,7 +115,7 @@ class PlaywrightExecutor {
   }
 
   async fillAndSubmit(descripcion, text) {
-    console.log(`   ✍️➤ Rellenando y enviando "${descripcion}" con: "${text}"`);
+    console.log(`   ➤ Rellenando y enviando "${descripcion}" con: "${text}"`);
     const selector = await this.findElement(descripcion);
 
     await this.page.waitForSelector(selector, { state: 'visible', timeout: 10000 });
@@ -129,7 +129,7 @@ class PlaywrightExecutor {
       try {
         await this.page.click('button[type="submit"]');
       } catch (e2) {
-        console.log('   ⚠️ No se pudo enviar el formulario automáticamente');
+        console.log('   No se pudo enviar el formulario automáticamente');
       }
     }
 
@@ -137,7 +137,7 @@ class PlaywrightExecutor {
   }
 
   async extract(descripcion) {
-    console.log(`   📦 Extrayendo elementos: "${descripcion}"`);
+    console.log(`   Extrayendo elementos: "${descripcion}"`);
     const selector = await this.findElement(descripcion);
 
     const elementos = await this.page.$$eval(selector, els =>
@@ -149,20 +149,20 @@ class PlaywrightExecutor {
       }))
     );
 
-    console.log(`   📊 Encontrados ${elementos.length} elementos`);
+    console.log(`   Encontrados ${elementos.length} elementos`);
 
     return { success: true, elementos, count: elementos.length };
   }
 
   async scroll(pixels) {
-    console.log(`   📜 Scroll de ${pixels}px`);
+    console.log(`   Scroll de ${pixels}px`);
     await this.page.evaluate((px) => window.scrollBy(0, px), pixels);
 
     return { success: true, message: `Scroll de ${pixels}px`, pixels };
   }
 
   async wait(descripcion) {
-    console.log(`   ⏳ Esperando elemento: "${descripcion}"`);
+    console.log(`   Esperando elemento: "${descripcion}"`);
     const selector = await this.findElement(descripcion);
 
     await this.page.waitForSelector(selector, { state: 'visible', timeout: 30000 });
@@ -172,44 +172,44 @@ class PlaywrightExecutor {
 
   async getTitle() {
     const title = await this.page.title();
-    console.log(`   📄 Título: "${title}"`);
+    console.log(`   Título: "${title}"`);
     return { success: true, title };
   }
 
   async getURL() {
     const url = this.page.url();
-    console.log(`   🔗 URL: ${url}`);
+    console.log(`   URL: ${url}`);
     return { success: true, url };
   }
 
   async goBack() {
-    console.log(`   ⬅️ Volviendo atrás`);
+    console.log(`   Volviendo atrás`);
     await this.page.goBack({ waitUntil: 'networkidle' });
     return { success: true, message: 'Página anterior' };
   }
 
   async reload() {
-    console.log(`   🔄 Recargando página`);
+    console.log(`   Recargando página`);
     await this.page.reload({ waitUntil: 'networkidle' });
     return { success: true, message: 'Página recargada' };
   }
 
   async screenshot() {
-    console.log(`   📸 Capturando screenshot`);
+    console.log(`   Capturando screenshot`);
     const path = `./screenshot-${Date.now()}.png`;
     await this.page.screenshot({ path });
     return { success: true, message: 'Screenshot capturado', path };
   }
 
   async findElement(descripcion) {
-    console.log(`   🔍 Buscando selector para: "${descripcion}"`);
+    console.log(`   Buscando selector para: "${descripcion}"`);
 
     // Estrategia 1: Buscar por texto visible (Playwright nativo)
     try {
       const textSelector = `text=${descripcion}`;
       const element = this.page.locator(textSelector).first();
       await element.waitFor({ timeout: 3000, state: 'visible' });
-      console.log(`   ✅ Encontrado por texto: ${textSelector}`);
+      console.log(`   Encontrado por texto: ${textSelector}`);
       return textSelector;
     } catch {}
 
@@ -218,7 +218,7 @@ class PlaywrightExecutor {
       const textSelector = `text=/.*${descripcion}.*/i`;
       const element = this.page.locator(textSelector).first();
       await element.waitFor({ timeout: 3000, state: 'visible' });
-      console.log(`   ✅ Encontrado por texto parcial: ${textSelector}`);
+      console.log(`   Encontrado por texto parcial: ${textSelector}`);
       return textSelector;
     } catch {}
 
@@ -232,7 +232,7 @@ class PlaywrightExecutor {
         for (let i = 0; i < buttons.length; i++) {
           const text = await buttons[i].textContent();
           if (text && text.toLowerCase().includes(descripcion.toLowerCase().replace(/botón|boton/g, '').trim())) {
-            console.log(`   ✅ Encontrado botón por contenido: ${roleSelector}:nth-of-type(${i + 1})`);
+            console.log(`   Encontrado botón por contenido: ${roleSelector}:nth-of-type(${i + 1})`);
             return `${roleSelector}:nth-of-type(${i + 1})`;
           }
         }
@@ -245,7 +245,7 @@ class PlaywrightExecutor {
         for (const inputSelector of inputTypes) {
           try {
             await this.page.waitForSelector(inputSelector, { timeout: 2000 });
-            console.log(`   ✅ Encontrado input: ${inputSelector}`);
+            console.log(`   Encontrado input: ${inputSelector}`);
             return inputSelector;
           } catch {}
         }
@@ -254,14 +254,14 @@ class PlaywrightExecutor {
       // Intentar con enlaces
       if (descripcion.toLowerCase().includes('enlace') || descripcion.toLowerCase().includes('link')) {
         const linkSelector = 'a';
-        console.log(`   ✅ Usando selector de enlace: ${linkSelector}`);
+        console.log(`   Usando selector de enlace: ${linkSelector}`);
         return linkSelector;
       }
     } catch {}
 
     // Estrategia 4: Usar Gemini para encontrar selector inteligente
     if (this.gemini) {
-      console.log(`   🤖 Usando Gemini para encontrar selector...`);
+      console.log(`   Usando Gemini para encontrar selector...`);
 
       try {
         // Obtener contexto de la página
@@ -316,19 +316,19 @@ class PlaywrightExecutor {
           // Verificar que el selector existe
           try {
             await this.page.waitForSelector(selector, { timeout: 3000 });
-            console.log(`   ✅ Selector de Gemini funciona: ${selector}`);
+            console.log(`   Selector de Gemini funciona: ${selector}`);
             return selector;
           } catch {
-            console.log(`   ⚠️ Selector de Gemini no encontró elemento: ${selector}`);
+            console.log(`   Selector de Gemini no encontró elemento: ${selector}`);
           }
         }
       } catch (error) {
-        console.log(`   ⚠️ Error usando Gemini:`, error.message);
+        console.log(`   Error usando Gemini:`, error.message);
       }
     }
 
     // Estrategia 5: Selectores genéricos como último recurso
-    console.log(`   ⚠️ Usando selector genérico como fallback`);
+    console.log(`   Usando selector genérico como fallback`);
 
     const genericSelectors = [
       'button:first-of-type',
@@ -340,7 +340,7 @@ class PlaywrightExecutor {
     for (const selector of genericSelectors) {
       try {
         await this.page.waitForSelector(selector, { timeout: 2000 });
-        console.log(`   ⚠️ Usando selector genérico: ${selector}`);
+        console.log(`   Usando selector genérico: ${selector}`);
         return selector;
       } catch {}
     }

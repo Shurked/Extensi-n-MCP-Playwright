@@ -18,7 +18,6 @@ timeout /t 2 /nobreak >nul
 echo [2/2] Iniciando Chrome con CDP en puerto 9222...
 echo.
 
-:: Intentar encontrar Chrome en ubicaciones comunes
 if exist "C:\Program Files\Google\Chrome\Application\chrome.exe" (
     echo Usando: C:\Program Files\Google\Chrome\Application\chrome.exe
     start "" "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="%TEMP%\chrome-cdp-profile"
@@ -31,7 +30,6 @@ if exist "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" (
     goto :success
 )
 
-:: Si no se encuentra, intentar con comando chrome directamente
 echo Intentando iniciar Chrome desde PATH...
 start chrome.exe --remote-debugging-port=9222 --user-data-dir="%TEMP%\chrome-cdp-profile"
 

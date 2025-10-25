@@ -6,13 +6,13 @@ class NLPProcessor {
   async interpret(comando, contexto = {}) {
     try {
       console.log(`\n${'='.repeat(60)}`);
-      console.log(`📝 Interpretando comando: "${comando}"`);
-      console.log(`📍 Contexto: ${contexto.url || 'N/A'}`);
+      console.log(`Interpretando comando: "${comando}"`);
+      console.log(`Contexto: ${contexto.url || 'N/A'}`);
       console.log('='.repeat(60));
 
       const result = await this.gemini.processCommand(comando, contexto);
 
-      console.log(`✅ Interpretación completada:`);
+      console.log(`✅Interpretación completada:`);
       console.log(JSON.stringify(result, null, 2));
       console.log('='.repeat(60) + '\n');
 
@@ -36,10 +36,10 @@ class NLPProcessor {
 
       return result;
     } catch (error) {
-      console.error('❌ Error en NLP:', error.message);
+      console.error('Error en NLP:', error.message);
 
       // Fallback a interpretación simple
-      console.log('⚠️ Usando interpretación fallback...');
+      console.log('Usando interpretación fallback...');
       return this.fallbackInterpretation(comando, contexto);
     }
   }
